@@ -1,0 +1,227 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tausi Vendor System</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Tausi Vendor System</h1>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'vendor_register' %}">Vendors</a></li>
+                    <li><a href="{% url 'services_ui' %}">Services</a></li>
+                    <li><a href="{% url 'vendor_bookings' %}">Booking</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Plan Your Event Easily</h2>
+            <p>Connect with verified vendors for weddings, celebrations, corporate functions, and funerals.</p>
+            <a href="#" class="btn">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-text">
+        <marquee>WELLCOME</marquee>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+
+            <div class="service-cards" id="serviceCards">
+                <!-- Initial visible services -->
+                <a href="{% url 'service_detail' 'venue' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/event venue.jpg' %}" alt="Event Venues">
+                        <h3>Event Venues</h3>
+                        <p>Indoor and outdoor venues for weddings, parties, corporate events, and private gatherings.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'catering' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/catering.jpg' %}" alt="Catering">
+                        <h3>Catering</h3>
+                        <p>Buffets, plated meals, beverages, desserts, custom menus, and themed food services.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'photography' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/photography.jpg' %}" alt="Photography & Videography">
+                        <h3>Photography & Videography</h3>
+                        <p>Professional photo and video coverage, drone photography, and live streaming.</p>
+                    </div>
+                </a>
+
+                  <a href="{% url 'service_detail' 'entertainment' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/music.jpg' %}" alt="Entertainment">
+                        <h3>Entertainment</h3>
+                        <p>Live bands, DJs, dancers, performers, magicians, comedians, and interactive shows.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Hidden services -->
+            <div class="service-cards" id="moreServices" style="display: none;">
+            
+
+                <a href="{% url 'service_detail' 'decoration' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/decoration.jpeg' %}" alt="Decorations & Styling">
+                        <h3>Decorations & Styling</h3>
+                        <p>Stage setups, floral arrangements, lighting, thematic décor, table settings, and props.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'coordination' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/coordination.jpg' %}" alt="Event Planning & Coordination">
+                        <h3>Event Planning & Coordination</h3>
+                        <p>Timeline planning, vendor coordination, on-site management, and full event execution.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'transport' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/transport.jpg' %}" alt="Transportation & Logistics">
+                        <h3>Transportation & Logistics</h3>
+                        <p>Shuttle services, guest transportation, parking management, and delivery coordination.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'security' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/security.jpg' %}" alt="Security & Safety">
+                        <h3>Security & Safety</h3>
+                        <p>Professional security personnel, crowd management, emergency response, and safety planning.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'equipment' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/equipment.webp' %}" alt="Equipment Rental">
+                        <h3>Equipment Rental</h3>
+                        <p>Tents, tables, chairs, sound systems, projectors, lighting, and stage equipment.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'invitation' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/invitation.jpg' %}" alt="Invitations & Stationery">
+                        <h3>Invitations & Stationery</h3>
+                        <p>Custom invitations, programs, place cards, signage, banners, and printing services.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'visual' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/visual.jpg' %}" alt="Audio-Visual Services">
+                        <h3>Audio-Visual Services</h3>
+                        <p>Microphones, speakers, projectors, screens, live streaming, and video conferencing setup.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'lighting' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/lighting.jpg' %}" alt="Lighting & Effects">
+                        <h3>Lighting & Effects</h3>
+                        <p>Ambient lighting, stage lighting, LED effects, spotlights, fog, and special effects.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'florist' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/florist.jpg' %}" alt="Florists">
+                        <h3>Florists</h3>
+                        <p>Fresh flowers, bouquets, centerpieces, and floral installations for events.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'hair' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/hair.jpg' %}" alt="Makeup & Hair">
+                        <h3>Makeup & Hair</h3>
+                        <p>Professional makeup artists, hairstylists, and grooming services for hosts and guests.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'gift' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/gift.jpg' %}" alt="Party Favors & Gifts">
+                        <h3>Party Favors & Gifts</h3>
+                        <p>Customized souvenirs, gift bags, and themed giveaways for guests.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'insurance' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/insuarance.jpg' %}" alt="Event Insurance">
+                        <h3>Event Insurance</h3>
+                        <p>Coverage for liability, cancellations, property damage, and unforeseen risks.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'virtual' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/virtual event.jpg' %}" alt="Virtual Event Services">
+                        <h3>Virtual Event Services</h3>
+                        <p>Online event hosting, webinars, hybrid events, and digital invitations.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'cleaning' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/cleaning.jpg' %}" alt="Clean-Up & Waste Management">
+                        <h3>Clean-Up & Waste Management</h3>
+                        <p>Post-event clean-up, trash disposal, recycling, and venue restoration.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'service_detail' 'specialist' %}" class="card-link">
+                    <div class="card">
+                        <img src="{% static 'images/specilist.jpg' %}" alt="Specialty Services">
+                        <h3>Specialty Services</h3>
+                        <p>Fireworks, themed entertainment, cultural performances, and unique event experiences.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- View All Button -->
+            <div class="view-all-container" style="text-align: center; margin-top: 20px;">
+                <button id="viewAllBtn" class="btn" onclick="showAllServices()">View All Services</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showAllServices() {
+            document.getElementById('moreServices').style.display = 'flex';
+            document.getElementById('viewAllBtn').style.display = 'none';
+        }
+    </script>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Tausi Vendor System. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

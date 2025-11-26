@@ -1,0 +1,50 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Login | Tausi Vendor System</title>
+
+    <link rel="stylesheet" href="{% static 'login.css' %}">
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>Vendor Login</h2>
+
+    <form method="POST" action="{% url 'vendor_login' %}">
+        {% csrf_token %}
+
+        <!-- CATEGORY -->
+        <label>Business Category</label>
+        <select name="category" required>
+            <option value="">-- Select Category --</option>
+            <option>Decorations</option>
+            <option>Wedding Venues</option>
+            <option>Music & DJ</option>
+            <option>Catering</option>
+            <option>Photography</option>
+            <option>Transport</option>
+        </select>
+
+        <!-- BUSINESS NAME -->
+        <label>Business Name</label>
+        <input type="text" name="business_name" placeholder="Enter business name" required>
+
+        <!-- PASSWORD -->
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit" class="login-btn">Login</button>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </form>
+</div>
+
+</body>
+</html>

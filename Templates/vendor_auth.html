@@ -1,0 +1,224 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tausi Vendor System - Auth</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Poppins, Arial;
+            background: linear-gradient(135deg, #4b79a1, #283e51);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-container {
+            width: 850px;
+            height: 520px;
+            background: rgba(255, 255, 255, 0.13);
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 25px rgba(0,0,0,0.2);
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .forms-container {
+            width: 50%;
+            height: 100%;
+            padding: 40px;
+            transition: 0.5s ease;
+        }
+
+        form {
+            display: none;
+        }
+
+        form.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 10px;
+            outline: none;
+            background: rgba(255,255,255,0.85);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            background: #1e88e5;
+            color: white;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0d47a1;
+        }
+
+        .side-panel {
+            width: 50%;
+            background: rgba(0,0,0,0.25);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .side-panel h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .side-panel p {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .switch-btn {
+            background: transparent;
+            border: 2px solid white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .switch-btn:hover {
+            background: white;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <!-- FORM SECTION -->
+    <div class="forms-container">
+
+        <!-- LOGIN FORM -->
+<form id="loginForm" class="active" method="POST" action="{% url 'vendor_login' %}">
+    {% csrf_token %}
+    <h2>Vendor Login</h2>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+      <select name="category" required>
+        <option value="">-- Select Category --</option>
+        <option>Decorations</option>
+        <option>Wedding Venues</option>
+        <option>Music & DJ</option>
+        <option>Catering</option>
+        <option>Photography</option>
+        <option>Transport</option>
+    </select>
+    <input type="text" name="business_name" placeholder="Business Name" required>
+    <input type="password" name="password" placeholder="Password" required>
+
+    <button type="submit">Login</button>
+</form>
+
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" method="POST" action="{% url 'vendor_register' %}">
+            {% csrf_token %}
+            <h2>Vendor Registration</h2>
+
+            <input type="text" name="full_name" placeholder="Full Name" required>
+            <input type="text" name="business_name" placeholder="Business Name" required>
+
+            <select name="category" required>
+                <option disabled selected>Select Category</option>
+                <option value="Decorations">Decorations</option>
+                <option value="Photography">Photography</option>
+                <option value="Catering">Catering</option>
+                <option value="Makeup Artist">Makeup Artist</option>
+                <option value="Transport">Transport</option>
+                <option value="Venue">Venue</option>
+            </select>
+
+            <input type="text" name="phone" placeholder="Phone Number" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+
+            <input type="password" name="password1" placeholder="Password" required>
+            <input type="password" name="password2" placeholder="Confirm Password" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+    </div>
+
+    <!-- SIDE PANEL -->
+    <div class="side-panel">
+        <h1 id="panelTitle">New Vendor?</h1>
+        <p id="panelText">Register now and join Tausi Vendor Marketplace.</p>
+        <button class="switch-btn" id="switchBtn">Switch to Register</button>
+    </div>
+
+</div>
+
+<script>
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const panelTitle = document.getElementById("panelTitle");
+    const panelText = document.getElementById("panelText");
+    const switchBtn = document.getElementById("switchBtn");
+
+    switchBtn.onclick = () => {
+        if (loginForm.classList.contains("active")) {
+            // switch to register
+            loginForm.classList.remove("active");
+            registerForm.classList.add("active");
+            panelTitle.innerText = "Already Registered?";
+            panelText.innerText = "Login now to access your vendor dashboard.";
+            switchBtn.innerText = "Switch to Login";
+
+        } else {
+            // switch to login
+            registerForm.classList.remove("active");
+            loginForm.classList.add("active");
+            panelTitle.innerText = "New Vendor?";
+            panelText.innerText = "Register now and join Tausi Vendor Marketplace.";
+            switchBtn.innerText = "Switch to Register";
+        }
+    };
+</script>
+
+</body>
+</html>

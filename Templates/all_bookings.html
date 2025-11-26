@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Bookings - Tausi Vendor System</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>All Bookings</h1>
+    </header>
+
+    <div class="container">
+        {% if bookings %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Vendor</th>
+                        <th>Event Type</th>
+                        <th>Event Date</th>
+                        <th>Guests</th>
+                        <th>City</th>
+                        <th>Budget</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.user_name }}</td>
+                        <td>{{ booking.vendor.name }}</td>
+                        <td>{{ booking.event_type }}</td>
+                        <td>{{ booking.event_date }}</td>
+                        <td>{{ booking.guests_count }}</td>
+                        <td>{{ booking.location_city }}</td>
+                        <td>{{ booking.budget }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No bookings yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+{% endblock %}

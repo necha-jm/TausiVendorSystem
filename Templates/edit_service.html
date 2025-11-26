@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Service | Tausi Vendor</title>
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}">
+</head>
+<body>
+
+<main class="dashboard-main">
+    <h1>Edit Service</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" value="{{ service.name }}" required>
+        <textarea name="description">{{ service.description }}</textarea>
+        <input type="number" step="0.01" name="price" value="{{ service.price }}" required>
+        <button type="submit" class="btn">Save Changes</button>
+    </form>
+</main>
+
+</body>
+</html>

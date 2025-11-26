@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bookings - Tausi Vendor System</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <h1>Make a Booking</h1>
+
+    <!-- Optional: Select Vendor -->
+    <h2>Select a Vendor</h2>
+    <ul>
+        {% for vendor in vendors %}
+            <li>
+                <a href="{% url 'book_vendor' vendor.id %}">{{ vendor.name }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <!-- Optional: General Booking Form -->
+    <h2>Or Fill General Booking Form</h2>
+    <form method="post" action="{% url 'book_vendor' 0 %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit Booking</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vendor Profile | Tausi Vendor</title>
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}">
+</head>
+<body>
+
+<nav class="dashboard-navbar">
+    <div class="brand">Tausi Vendor</div>
+    <div class="navlinks">
+        <a href="{% url 'vendor_dashboard' %}">Dashboard</a>
+        <a href="{% url 'vendor_profile' %}">Profile</a>
+        <a href="{% url 'vendor_services' %}">Services</a>
+        <a href="{% url 'vendor_bookings' %}">Bookings</a>
+        <a href="{% url 'vendor_logout' %}">Logout</a>
+    </div>
+</nav>
+
+<main class="dashboard-main">
+    <h1>Update Profile</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Full Name</label>
+        <input type="text" name="full_name" value="{{ vendor.user.first_name }}" required>
+
+        <label>Business Name</label>
+        <input type="text" name="business_name" value="{{ vendor.business_name }}" required>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="Decorations" {% if vendor.category == 'Decorations' %}selected{% endif %}>Decorations</option>
+            <option value="Wedding Venues" {% if vendor.category == 'Wedding Venues' %}selected{% endif %}>Wedding Venues</option>
+            <option value="Music & DJ" {% if vendor.category == 'Music & DJ' %}selected{% endif %}>Music & DJ</option>
+            <option value="Catering" {% if vendor.category == 'Catering' %}selected{% endif %}>Catering</option>
+            <option value="Photography" {% if vendor.category == 'Photography' %}selected{% endif %}>Photography</option>
+            <option value="Transport" {% if vendor.category == 'Transport' %}selected{% endif %}>Transport</option>
+        </select>
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ vendor.phone }}" required>
+
+        <button type="submit" class="btn">Update Profile</button>
+    </form>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Bookings | Tausi Vendor</title>
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="dashboard-navbar">
+    <div class="brand">Tausi Vendor</div>
+    <div class="navlinks">
+        <a href="{% url 'vendor_dashboard' %}">Dashboard</a>
+        <a href="{% url 'vendor_profile' %}">Profile</a>
+        <a href="{% url 'vendor_services' %}">Services</a>
+        <a href="{% url 'vendor_bookings' %}">Bookings</a>
+        <a href="{% url 'vendor_logout' %}">Logout</a>
+    </div>
+</nav>
+
+<main class="dashboard-main">
+    <h1>Your Bookings</h1>
+
+    {% if bookings %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Customer Name</th>
+                    <th>Customer Email</th>
+                    <th>Booking Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                
+                    <td>{{ booking.customer_name }}</td>
+                    <td>{{ booking.customer_email }}</td>
+                    <td>{{ booking.booking_date|date:"d M Y H:i" }}</td>
+                    <td>{{ booking.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No bookings found yet.</p>
+    {% endif %}
+</main>
+
+</body>
+</html>

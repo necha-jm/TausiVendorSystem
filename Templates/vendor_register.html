@@ -1,0 +1,66 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Registration | Tausi Vendor System</title>
+
+    <link rel="stylesheet" href="{% static 'register.css' %}">
+</head>
+
+<body>
+
+<div class="register-container">
+    <h2>Create Vendor Account</h2>
+
+    <form method="POST" action="{% url 'vendor_register' %}">
+        {% csrf_token %}
+
+        <!-- OWNER NAME -->
+        <label>Owner Full Name</label>
+        <input type="text" name="full_name" placeholder="Your full name" required>
+
+        <!-- EMAIL -->
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Your email" required>
+
+        <!-- CATEGORY -->
+        <label>Business Category</label>
+        <select name="category" required>
+            <option value="">-- Select Category --</option>
+            <option>Decorations</option>
+            <option>Wedding Venues</option>
+            <option>Music & DJ</option>
+            <option>Catering</option>
+            <option>Photography</option>
+            <option>Transport</option>
+        </select>
+
+        <!-- BUSINESS NAME -->
+        <label>Business Name</label>
+        <input type="text" name="business_name" placeholder="Enter business name" required>
+
+        <!-- PHONE -->
+        <label>Phone Number</label>
+        <input type="text" name="phone" placeholder="+255 700 000 000" required>
+
+        <!-- PASSWORD -->
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <!-- CONFIRM PASSWORD -->
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" placeholder="Repeat password" required>
+
+        <button type="submit" class="register-btn">Create Account</button>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </form>
+</div>
+
+</body>
+</html>

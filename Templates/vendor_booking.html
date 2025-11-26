@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vendor Bookings | Tausi Vendor</title>
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}">
+</head>
+<body>
+
+<nav class="dashboard-navbar">
+    <div class="brand">Tausi Vendor</div>
+    <div class="navlinks">
+        <a href="{% url 'vendor_dashboard' %}">Dashboard</a>
+        <a href="{% url 'vendor_profile' %}">Profile</a>
+        <a href="{% url 'vendor_services' %}">Services</a>
+        <a href="{% url 'vendor_bookings' %}">Bookings</a>
+        <a href="{% url 'vendor_logout' %}">Logout</a>
+    </div>
+</nav>
+
+<main class="dashboard-main">
+    <h1>Customer Bookings</h1>
+
+    <div class="cards-container">
+        {% for booking in bookings %}
+        <div class="card">
+            <h3>{{ booking.customer_name }}</h3>
+            <p>Service: {{ booking.service.name }}</p>
+            <p>Date: {{ booking.date }}</p>
+            <p>Status: {{ booking.status }}</p>
+        </div>
+        {% empty %}
+            <p>No bookings available.</p>
+        {% endfor %}
+    </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ service|title }} Vendors - Tausi Vendor System</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Tausi Vendor System</h1>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Categories -->
+    <ul class="categories">
+        {% for cat in categories %}
+            <li><a href="{% url 'category_vendors' cat.id %}">{{ cat.name }}</a></li>
+        {% endfor %}
+    </ul>
+
+    <!-- Vendors -->
+    <section class="service-detail">
+        <div class="container">
+            <h2>{{ service|title }} Vendors</h2>
+            <div class="vendor-cards">
+                {% for vendor in vendors %}
+                    <div class="vendor-card">
+                        {% if vendor.image %}
+                            <img src="{{ vendor.image.url }}" alt="{{ vendor.name }}">
+                        {% else %}
+                            <img src="{% static 'images/default_vendor.jpg' %}" alt="{{ vendor.name }}">
+                        {% endif %}
+                        <h3>{{ vendor.name }}</h3>
+                        <p>{{ vendor.description }}</p>
+                       <a href="{% url 'book_vendor' vendor.id %}" class="btn">Book Now</a>
+                    </div>
+                {% empty %}
+                    <p>No vendors available for this category yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Tausi Vendor System. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

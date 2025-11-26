@@ -1,0 +1,123 @@
+/* Background */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: white;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.15);
+}
+
+.navlinks a {
+    margin-left: 15px;
+    text-decoration: none;
+    color: #4a5568;
+}
+
+.navlinks a:hover {
+    color: #2563eb;
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+}
+
+/* Modal Box */
+.modal {
+    width: min(700px, 90%);
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* Header */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Contact Box */
+.contact-info-box {
+    background: #eaf3ff;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border-left: 4px solid #2563eb;
+}
+
+.contact-info-box h3 {
+    margin-top: 0;
+}
+
+.contact-info-box a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+/* Form Styling */
+.row {
+    display: flex;
+    gap: 12px;
+}
+
+.col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+input, textarea {
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+/* Buttons */
+.primary {
+    background: #2563eb;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.ghost {
+    padding: 10px 15px;
+    background: #f1f1f1;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .row { flex-direction: column; }
+}

@@ -1,0 +1,93 @@
+/* GENERAL PAGE STYLING */
+body {
+    background: #eef3ff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* SHARED CONTAINER STYLE */
+.container,
+.login-container,
+.register-container {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/* SIZE DIFFERENCE */
+.login-container {
+    width: 350px;
+}
+
+.register-container {
+    width: 420px;
+}
+
+/* FORM TITLES */
+.login-container h2,
+.register-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* LABELS */
+.login-container label,
+.register-container label {
+    margin-top: 10px;
+    display: block;
+}
+
+/* INPUTS & SELECTS (SHARED STYLE) */
+.login-container input,
+.login-container select,
+.register-container input,
+.register-container select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+}
+
+/* BUTTONS — LOGIN */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #1e4dcc;
+}
+
+/* BUTTONS — REGISTER */
+.register-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #1f64e0;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.register-btn:hover {
+    background: #144eba;
+}
+
+/* ERROR MESSAGE */
+.error {
+    color: red;
+    margin-top: 10px;
+    text-align: center;
+}

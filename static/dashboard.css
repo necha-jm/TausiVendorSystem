@@ -1,0 +1,86 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+}
+
+/* Navbar */
+.dashboard-navbar {
+    display: flex;
+    justify-content: space-between;
+    background: #1f64e0;
+    padding: 14px 20px;
+    color: white;
+}
+
+.dashboard-navbar .navlinks a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+.dashboard-navbar .navlinks a:hover {
+    text-decoration: underline;
+}
+
+/* Main Dashboard */
+.dashboard-main {
+    padding: 20px 40px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+
+.cards-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cards-container .card {
+    flex: 1;
+    min-width: 220px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    background: #1e4dcc;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background: #2563eb;
+    color: white;
+}
+
+table tr:hover {
+    background: #f1f5f9;
+}

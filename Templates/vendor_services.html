@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vendor Services | Tausi Vendor</title>
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}">
+</head>
+<body>
+
+<nav class="dashboard-navbar">
+    <div class="brand">Tausi Vendor</div>
+    <div class="navlinks">
+        <a href="{% url 'vendor_dashboard' %}">Dashboard</a>
+        <a href="{% url 'vendor_profile' %}">Profile</a>
+        <a href="{% url 'vendor_services' %}">Services</a>
+        <a href="{% url 'vendor_bookings' %}">Bookings</a>
+        <a href="{% url 'vendor_logout' %}">Logout</a>
+    </div>
+</nav>
+
+<main class="dashboard-main">
+    <h1>Your Services</h1>
+
+    <!-- Add Service Form -->
+    <div class="card">
+        <h3>Add New Service</h3>
+        <form method="POST" action="{% url 'vendor_services' %}">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Service Name" required>
+            <textarea name="description" placeholder="Description"></textarea>
+            <input type="number" step="0.01" name="price" placeholder="Price" required>
+            <button type="submit" class="btn">Add Service</button>
+        </form>
+    </div>
+
+    <!-- Existing Services -->
+    <div class="cards-container">
+        {% for service in services %}
+        <div class="card">
+            <h3>{{ service.name }}</h3>
+            <p>{{ service.description }}</p>
+            <p>Price: {{ service.price }}</p>
+            <a href="{% url 'edit_service' service.id %}" class="btn">Edit</a>
+            <a href="{% url 'delete_service' service.id %}" class="btn" style="background:red;">Delete</a>
+        </div>
+        {% empty %}
+            <p>No services yet.</p>
+        {% endfor %}
+    </div>
+</main>
+</body>
+</html>

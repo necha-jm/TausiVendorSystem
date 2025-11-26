@@ -1,0 +1,107 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tausi Vendor System | Login & Register</title>
+
+    <link rel="stylesheet" href="{% static 'auth.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="toggle-btns">
+        <button id="loginBtn" onclick="showLogin()">Login</button>
+        <button id="registerBtn" onclick="showRegister()">Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm" method="POST" action="{% url 'vendor_login' %}">
+        {% csrf_token %}
+        <h2>Vendor Login</h2>
+
+        <label>Business Category</label>
+        <select name="category" required>
+            <option value="">-- Select Category --</option>
+            <option>Decorations</option>
+            <option>Wedding Venues</option>
+            <option>Music & DJ</option>
+            <option>Catering</option>
+            <option>Photography</option>
+            <option>Transport</option>
+        </select>
+
+        <label>Business Name</label>
+        <input type="text" name="business_name" placeholder="Enter business name" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">Login</button>
+
+        {% if error_type == 'login' %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="registerForm" method="POST" action="{% url 'vendor_register' %}" style="display:none;">
+        {% csrf_token %}
+        <h2>Create Vendor Account</h2>
+
+        <label>Owner Full Name</label>
+        <input type="text" name="full_name" placeholder="Your full name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Your email" required>
+
+        <label>Business Category</label>
+        <select name="category" required>
+            <option value="">-- Select Category --</option>
+            <option>Decorations</option>
+            <option>Wedding Venues</option>
+            <option>Music & DJ</option>
+            <option>Catering</option>
+            <option>Photography</option>
+            <option>Transport</option>
+        </select>
+
+        <label>Business Name</label>
+        <input type="text" name="business_name" placeholder="Enter business name" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" placeholder="+255 700 000 000" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" placeholder="Repeat password" required>
+
+        <button type="submit">Create Account</button>
+
+        {% if error_type == 'register' %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </form>
+
+</div>
+
+<script>
+    function showLogin() {
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("registerForm").style.display = "none";
+    }
+
+    function showRegister() {
+        document.getElementById("registerForm").style.display = "block";
+        document.getElementById("loginForm").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

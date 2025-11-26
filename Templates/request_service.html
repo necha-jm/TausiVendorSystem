@@ -1,0 +1,9 @@
+<h2>Request Service: {{ service.name }}</h2>
+<p>Vendor: {{ service.vendor.business_name }}</p>
+<p>Description: {{ service.description }}</p>
+<p>Price: ${{ service.price }}</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-success">Confirm Request</button>
+</form>

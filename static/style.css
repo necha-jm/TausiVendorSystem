@@ -1,0 +1,248 @@
+/* ====== GENERAL RESET ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-image: url("{% static 'images/peahen.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+
+/* ====== CONTAINER ====== */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ====== HEADER ====== */
+header {
+    background: #4CAF50;
+    padding: 40px 0;
+    color: lch(32.58% 121.52 307.78);
+    text-align: center;
+}
+
+header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+header nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* ====== HERO SECTION ====== */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: url("{% static 'images/music.jpg' %}") center/cover no-repeat;
+    color: #91818f;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #4CAF50;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #45a049;
+}
+
+/* MARQUEE */
+.marquee-text {
+    background: #333;
+    color: #fff;
+    padding: 10px 0;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ====== SERVICES SECTION ====== */
+/* ====== SERVICES SECTION ====== */
+.services {
+    padding: 50px 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    font-weight: 700;
+    color: #333;
+}
+
+/* ====== CARDS CONTAINER ====== */
+.service-cards, #moreServices {
+    display: flex;
+    flex-direction: column;   /* vertical stack */
+    gap: 20px;                /* space between cards */
+    overflow-y: auto;         /* vertical scroll */
+    overflow-x: hidden;       /* prevent horizontal scroll */
+    max-height: 80vh;         /* restrict container height */
+    padding: 10px;            /* optional padding */
+}
+
+/* ====== INDIVIDUAL CARD ====== */
+.card {
+    width: 100%;              /* full container width */
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* CARD IMAGE */
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+/* CARD TITLE */
+.card h3 {
+    font-size: 22px;
+    margin: 15px 10px 10px 10px;
+    color: #4CAF50;
+}
+
+/* CARD DESCRIPTION */
+.card p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    margin: 0 10px 15px 10px;
+}
+
+/* HOVER EFFECT */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 992px) {
+    .card {
+        width: 100%;  /* full width for smaller screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        width: 100%;
+    }
+}
+
+
+/* ====== VENDOR CARDS (Optional) ====== */
+.vendor-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px 0;
+}
+
+.vendor-card {
+    width: 280px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+    text-align: center;
+}
+
+.vendor-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.vendor-card h3 {
+    font-size: 20px;
+    color: #4CAF50;
+    margin-bottom: 10px;
+}
+
+.vendor-card p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.vendor-card .btn {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: #fff;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.vendor-card .btn:hover {
+    background-color: #45a049;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 992px) {
+    .card, .vendor-card {
+        width: 45%;
+    }
+}
+
+@media (max-width: 768px) {
+    .card, .vendor-card {
+        width: 90%;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

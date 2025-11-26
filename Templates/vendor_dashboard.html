@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard | Tausi Vendor</title>
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="dashboard-navbar">
+    <div class="brand">Tausi Vendor</div>
+    <div class="navlinks">
+        <a href="{% url 'vendor_dashboard' %}">Dashboard</a>
+        <a href="{% url 'vendor_services' %}">Services</a>
+        <a href="{% url 'vendor_bookings' %}">Bookings</a>
+        <a href="{% url 'vendor_logout' %}">Logout</a>
+    </div>
+</nav>
+
+<!-- DASHBOARD MAIN CONTENT -->
+<main class="dashboard-main">
+
+    <h1>Welcome, {{ request.user.first_name }}</h1>
+
+    <!-- Business Info -->
+    <div class="card">
+        <h2>Business Information</h2>
+        <p><strong>Business Name:</strong> {{ vendor.business_name }}</p>
+        <p><strong>Category:</strong> {{ vendor.category }}</p>
+        <p><strong>Phone:</strong> {{ vendor.phone }}</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="cards-container">
+        <div class="card">
+            <h3>Manage Services</h3>
+            <p>Add, edit, or remove services for your business.</p>
+            <a href="{% url 'vendor_services' %}" class="btn">Go</a>
+        </div>
+        <div class="card">
+            <h3>Bookings</h3>
+            <p>View all customer bookings for your services.</p>
+            <a href="{% url 'vendor_bookings' %}" class="btn">Go</a>
+        </div>
+        <div class="card">
+            <h3>Profile</h3>
+            <p>Update your business or personal details.</p>
+            <a href="{% url 'vendor_profile' %}" class="btn">Go</a>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>
